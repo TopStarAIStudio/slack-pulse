@@ -41,3 +41,11 @@ A Chrome extension (Manifest V3) that sends personalized Slack DMs to your US te
 ## Responsible use
 
 Messages are sent from **your** Slack account. Only message people who expect to hear from you, and follow your workspace's policies. Slack can restrict accounts that send unsolicited bulk DMs. Keep the delays and daily cap at sensible values.
+
+## Development
+
+```
+npm run check
+```
+
+Syntax-checks every script and validates `manifest.json`. CI runs the same check on every push and pull request. See [docs/TESTING.md](docs/TESTING.md) for the manual test checklist.
