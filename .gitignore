@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Packaged builds and signing keys (never commit .pem keys)
+*.zip
+*.crx
+*.pem
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
