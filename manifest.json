@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Pulse — Timezone DMs for Slack",
+  "short_name": "Pulse",
+  "version": "1.0.0",
+  "description": "Send personalized Slack DMs to US teammates at the right local time. Online-only, timezone-aware, with templates and scheduling.",
+  "permissions": ["storage", "unlimitedStorage", "scripting", "alarms", "notifications"],
+  "host_permissions": ["https://*.slack.com/*", "https://slack.com/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Pulse — Timezone DMs",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://app.slack.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
