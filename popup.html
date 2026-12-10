@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pulse</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- SVG sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 20h16L14 9V3"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></symbol>
+  </svg>
+
+  <!-- ===================== BLOCKED ===================== -->
+  <div class="blocked" id="blocked" hidden>
+    <div class="blocked-glow"></div>
+    <div class="blocked-icon"><svg class="i"><use href="#i-lock"/></svg></div>
+    <h2 id="blockedTitle">Pulse is locked here</h2>
+    <p id="blockedText"></p>
+    <button class="btn primary lg" id="blockedBtn"><svg class="i"><use href="#i-plane"/></svg><span>Open Slack</span></button>
+    <div class="blocked-run" id="blockedRun" hidden></div>
+    <div class="blocked-foot"><svg class="i"><use href="#i-shield"/></svg> Runs only on app.slack.com</div>
+  </div>
+
+  <!-- ===================== APP ===================== -->
+  <div class="app" id="app" hidden>
+    <header class="top">
+      <div class="brand">
+        <div class="logo"><svg class="i"><use href="#i-plane"/></svg></div>
+        <div>
+          <div class="title">Pulse</div>
+          <div class="sub" id="wsName">Timezone DMs</div>
+        </div>
+      </div>
+      <div class="pill" id="statusPill"><span class="dot"></span><span id="statusText">Ready</span></div>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="compose"><svg class="i"><use href="#i-edit"/></svg>Compose</button>
+      <button class="tab" data-view="audience"><svg class="i"><use href="#i-users"/></svg>Audience<em id="tabCount">0</em></button>
+      <button class="tab" data-view="send"><svg class="i"><use href="#i-plane"/></svg>Send</button>
+      <button class="tab" data-view="settings"><svg class="i"><use href="#i-sliders"/></svg>Settings</button>
+      <span class="ink" id="tabInk"></span>
+    </nav>
+
+    <main>
+      <!-- ============ COMPOSE ============ -->
+      <section class="view active" id="view-compose">
+        <div class="row-between">
+          <div class="select-wrap">
+            <select id="tplSelect"></select>
+          </div>
+          <div class="icon-btns">
+            <button class="ibtn" id="tplNew" title="Save as new template"><svg class="i"><use href="#i-plus"/></svg></button>
+            <button class="ibtn" id="tplSave" title="Update selected template"><svg class="i"><use href="#i-save"/></svg></button>
+            <button class="ibtn danger" id="tplDelete" title="Delete template"><svg class="i"><use href="#i-trash"/></svg></button>
+          </div>
+        </div>
+
+        <div class="editor">
+          <div class="fmt-bar">
+            <button class="fbtn" data-wrap="*" title="Bold"><b>B</b></button>
+            <button class="fbtn" data-wrap="_" title="Italic"><i>I</i></button>
+            <button class="fbtn" data-wrap="~" title="Strike"><s>S</s></button>
+            <button class="fbtn mono" data-wrap="`" title="Code">&lt;/&gt;</button>
+            <span class="sep"></span>
+            <button class="fbtn emo" data-insert=":wave:">👋</button>
+            <button class="fbtn emo" data-insert=":sparkles:">✨</button>
+            <button class="fbtn emo" data-insert=":tada:">🎉</button>
+            <button class="fbtn emo" data-insert=":rocket:">🚀</button>
+            <button class="fbtn emo" data-insert=":coffee:">☕</button>
+            <button class="fbtn emo" data-insert=":pray:">🙏</button>
+            <span class="grow"></span>
+            <span class="count" id="charCount">0</span>
+          </div>
+          <textarea id="msg" spellcheck="true" placeholder="Write your message… use {firstName}, {greeting}, or {Hi|Hey} to vary wording"></textarea>
+        </div>
+
+        <div class="chips" id="varChips"></div>
+        <div class="hint">
+          Fallback: <code>{firstName:there}</code> · Variations: <code>{Hi|Hey|Hello}</code> · Slack <code>*bold*</code> <code>_italic_</code>
+        </div>
+
+        <div class="preview">
+          <div class="preview-head">
+            <span class="label"><svg class="i"><use href="#i-eye"/></svg>Preview for <b id="previewName">—</b></span>
+            <span class="pmeta" id="previewMeta"></span>
+            <button class="ibtn sm" id="previewShuffle" title="Next recipient / new variation"><svg class="i"><use href="#i-shuffle"/></svg></button>
+          </div>
+          <div class="slack-msg">
+            <div class="s-av" id="previewAvatar"></div>
+            <div class="s-body">
+              <div class="s-head"><b id="previewSender">You</b><span id="previewTime">now</span></div>
+              <div class="s-text" id="previewBody"></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn ghost full" id="testSend"><svg class="i"><use href="#i-flask"/></svg>Send test to my own DMs</button>
+      </section>
+
+      <!-- ============ AUDIENCE ============ -->
+      <section class="view" id="view-audience">
+        <div class="sync-bar">
+          <div>
+            <div class="h">Workspace members</div>
+            <div class="muted" id="syncMeta">Not synced yet</div>
+          </div>
+          <button class="btn soft sm" id="syncBtn"><svg class="i"><use href="#i-refresh"/></svg><span>Sync</span></button>
+        </div>
+
+        <div class="region-seg" id="regionSeg"></div>
+        <div class="zone-grid" id="zoneGrid"></div>
+        <div class="zone-summary" id="zoneSummary"></div>
+
+        <div class="xrow">
+          <span class="xlabel"><svg class="i"><use href="#i-shield"/></svg>Never message</span>
+          <label class="xchip"><input type="checkbox" data-setting="excludeAdmins"><span>Admins &amp; owners</span></label>
+          <label class="xchip"><input type="checkbox" data-setting="excludeInvited"><span>Pending invites</span></label>
+          <label class="xchip"><input type="checkbox" data-setting="excludeGuests"><span>Guests</span></label>
+          <label class="xchip"><input type="checkbox" data-setting="excludeExternal"><span>External</span></label>
+        </div>
+
+        <div class="filters">
+          <label class="mini-toggle"><input type="checkbox" data-setting="hideRecent"><span></span>Hide already messaged</label>
+          <label class="mini-toggle"><input type="checkbox" id="onlineFilter"><span></span>Online only</label>
+        </div>
+
+        <div class="search">
+          <svg class="i"><use href="#i-search"/></svg>
+          <input id="search" type="search" placeholder="Search name, title, @username, email">
+        </div>
+
+        <div class="list-head">
+          <span class="sel-count" id="selCount">0 selected</span>
+          <div class="list-actions">
+            <button class="link" id="selAll">All</button>
+            <button class="link" id="selNone">None</button>
+            <button class="link" id="scanBtn" title="Check who is online now"><svg class="i"><use href="#i-wifi"/></svg><span>Check online</span></button>
+            <button class="link" id="exportAud" title="Export audience as CSV"><svg class="i"><use href="#i-download"/></svg></button>
+          </div>
+        </div>
+
+        <div class="user-list" id="userList"></div>
+        <button class="btn ghost full sm" id="listMore" hidden>Show more</button>
+
+        <div class="empty" id="emptyUsers" hidden>
+          <div class="empty-art"><svg class="i"><use href="#i-users"/></svg></div>
+          <b>Sync your workspace</b>
+          <p>Pulse loads members and their timezones, then groups everyone in the US by zone.</p>
+          <button class="btn primary" id="emptySync"><svg class="i"><use href="#i-refresh"/></svg>Sync members</button>
+        </div>
+      </section>
+
+      <!-- ============ SEND ============ -->
+      <section class="view" id="view-send">
+        <div class="run" id="runPanel" hidden>
+          <div class="run-top">
+            <div>
+              <div class="run-title" id="runTitle">Sending</div>
+              <div class="muted" id="runSub"></div>
+            </div>
+            <div class="run-pct" id="runPct">0%</div>
+          </div>
+          <div class="bar"><i id="runBar"></i></div>
+          <div class="run-counts">
+            <span class="c ok"><b id="cSent">0</b>delivered</span>
+            <span class="c skip"><b id="cSkipped">0</b>skipped</span>
+            <span class="c bad"><b id="cFailed">0</b>failed</span>
+            <span class="c next" id="runNext"></span>
+          </div>
+          <div class="reason" id="runReason" hidden></div>
+          <div class="run-ctrls">
+            <button class="btn soft sm" id="pauseBtn"><svg class="i"><use href="#i-pause"/></svg>Pause</button>
+            <button class="btn primary sm" id="resumeBtn"><svg class="i"><use href="#i-play"/></svg>Resume</button>
+            <button class="btn danger sm" id="stopBtn"><svg class="i"><use href="#i-stop"/></svg>Stop</button>
+            <button class="btn soft sm" id="clearBtn"><svg class="i"><use href="#i-check"/></svg>New campaign</button>
+            <span class="grow"></span>
+            <button class="ibtn" id="exportBtn" title="Export results CSV"><svg class="i"><use href="#i-download"/></svg></button>
+          </div>
+          <div class="log" id="runLog"></div>
+        </div>
+
+        <div id="sendConfig">
+        <div class="seg" id="modeSeg">
+          <button data-mode="now"><svg class="i"><use href="#i-plane"/></svg>Send now</button>
+          <button data-mode="schedule"><svg class="i"><use href="#i-calendar"/></svg>Their local time</button>
+          <span class="seg-ink"></span>
+        </div>
+
+        <div id="nowOpts" class="opts">
+          <div class="opt">
+            <div class="opt-i" style="--c:#34d399"><svg class="i"><use href="#i-wifi"/></svg></div>
+            <div class="opt-t"><b>Only online users</b><small>Checks presence right before each DM</small></div>
+            <label class="switch"><input type="checkbox" data-setting="onlyOnline"><span></span></label>
+          </div>
+          <div class="opt">
+            <div class="opt-i" style="--c:#fbbf24"><svg class="i"><use href="#i-sun"/></svg></div>
+            <div class="opt-t"><b>Respect local work hours</b><small id="workWindowLabel">9:00 AM – 5:30 PM their time</small></div>
+            <label class="switch"><input type="checkbox" data-setting="workHoursOnly"><span></span></label>
+          </div>
+          <div class="opt">
+            <div class="opt-i" style="--c:#c084fc"><svg class="i"><use href="#i-moon"/></svg></div>
+            <div class="opt-t"><b>Skip Do Not Disturb</b><small>Don't ping people who are snoozed</small></div>
+            <label class="switch"><input type="checkbox" data-setting="skipDnd"><span></span></label>
+          </div>
+          <div class="zone-now" id="zoneNow"></div>
+        </div>
+
+        <div id="schedOpts" class="opts" hidden>
+          <div class="opt">
+            <div class="opt-i" style="--c:#4cc9f0"><svg class="i"><use href="#i-clock"/></svg></div>
+            <div class="opt-t"><b>Deliver at</b><small>Each person's own local time, via Slack scheduled messages</small></div>
+            <input class="time-in" type="time" data-setting="scheduleTime">
+          </div>
+          <div class="opt">
+            <div class="opt-i" style="--c:#fb7185"><svg class="i"><use href="#i-shuffle"/></svg></div>
+            <div class="opt-t"><b>Natural spread</b><small>Random 0–N minutes so it feels human</small></div>
+            <div class="num-in"><input type="number" min="0" max="120" data-setting="scheduleJitter"><span>min</span></div>
+          </div>
+          <div class="opt">
+            <div class="opt-i" style="--c:#fbbf24"><svg class="i"><use href="#i-calendar"/></svg></div>
+            <div class="opt-t"><b>Skip weekends</b><small>Roll Saturday/Sunday over to Monday</small></div>
+            <label class="switch"><input type="checkbox" data-setting="skipWeekends"><span></span></label>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+
+        <div class="opt compact dup">
+          <div class="opt-i" style="--c:#f472b6"><svg class="i"><use href="#i-shield"/></svg></div>
+          <div class="opt-t"><b>Never message anyone twice</b><small id="dupLabel">Skips everyone you've already sent to</small></div>
+          <label class="switch"><input type="checkbox" data-setting="neverTwice"><span></span></label>
+        </div>
+
+        <div class="opt compact">
+          <div class="opt-i" style="--c:#94a3b8"><svg class="i"><use href="#i-flask"/></svg></div>
+          <div class="opt-t"><b>Dry run</b><small>Go through everything without sending</small></div>
+          <label class="switch"><input type="checkbox" data-setting="dryRun"><span></span></label>
+        </div>
+
+        <div id="startCard">
+          <div class="stats">
+            <div class="stat"><span id="sumRecipients">0</span><small>Recipients</small></div>
+            <div class="stat"><span id="sumEta">—</span><small>Est. time</small></div>
+            <div class="stat"><span id="sumDaily">0</span><small>Left today</small></div>
+          </div>
+          <div class="warn" id="sumWarn" hidden></div>
+          <button class="btn primary lg full" id="startBtn"><svg class="i"><use href="#i-plane"/></svg><span>Start campaign</span></button>
+        </div>
+
+        </div>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section class="view" id="view-settings">
+        <div class="card">
+          <div class="card-h"><svg class="i"><use href="#i-shield"/></svg>Pacing & safety</div>
+          <div class="field-row">
+            <label>Delay between DMs</label>
+            <div class="range-in">
+              <input type="number" min="2" max="600" data-setting="delayMin"><span>to</span>
+              <input type="number" min="2" max="900" data-setting="delayMax"><span>sec</span>
+            </div>
+          </div>
+          <div class="field-row">
+            <label>Daily send cap</label>
+            <div class="num-in"><input type="number" min="1" max="2000" data-setting="dailyCap"><span>/ day</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><svg class="i"><use href="#i-users"/></svg>Never message these people</div>
+          <div class="field-row">
+            <label>Admins &amp; owners<small class="d">Workspace admins, owners and the primary owner</small></label>
+            <label class="switch"><input type="checkbox" data-setting="excludeAdmins"><span></span></label>
+          </div>
+          <div class="field-row">
+            <label>Pending invitations<small class="d">Invited people who haven't joined yet</small></label>
+            <label class="switch"><input type="checkbox" data-setting="excludeInvited"><span></span></label>
+          </div>
+          <div class="field-row">
+            <label>Guests<small class="d">Single- and multi-channel guests</small></label>
+            <label class="switch"><input type="checkbox" data-setting="excludeGuests"><span></span></label>
+          </div>
+          <div class="field-row">
+            <label>External people<small class="d">Slack Connect users from other companies</small></label>
+            <label class="switch"><input type="checkbox" data-setting="excludeExternal"><span></span></label>
+          </div>
+          <div class="field-col">
+            <label>Job titles containing<small class="d">Comma-separated, whole words, e.g. CEO, Founder, HR</small></label>
+            <input type="text" class="text-in" data-setting="excludeTitles" placeholder="CEO, Founder, HR, Recruiter" spellcheck="false">
+            <div class="muted" id="excludedCount"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><svg class="i"><use href="#i-check"/></svg>Duplicate protection</div>
+          <div class="field-row">
+            <label>Never message the same person twice<small class="d">Everyone you send to is remembered for good</small></label>
+            <label class="switch"><input type="checkbox" data-setting="neverTwice"><span></span></label>
+          </div>
+          <div class="field-row" id="recentRow">
+            <label>Allow messaging again after</label>
+            <div class="num-in"><input type="number" min="0" max="365" data-setting="skipRecentDays"><span>days</span></div>
+          </div>
+          <div class="field-row">
+            <label>Check Slack DM history<small class="d">Skip anyone you've already DMed or scheduled</small></label>
+            <label class="switch"><input type="checkbox" data-setting="checkSlackHistory"><span></span></label>
+          </div>
+          <div class="field-row">
+            <label>Sent list <small id="historyCount"></small></label>
+            <div class="icon-btns">
+              <button class="ibtn" id="exportHistory" title="Export sent list (CSV)"><svg class="i"><use href="#i-download"/></svg></button>
+              <button class="ibtn" id="importHistory" title="Import sent list (CSV / user IDs)"><svg class="i"><use href="#i-plus"/></svg></button>
+              <button class="ibtn danger" id="clearHistory" title="Clear sent list"><svg class="i"><use href="#i-trash"/></svg></button>
+              <input type="file" id="importFile" accept=".csv,.txt,.json" hidden>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><svg class="i"><use href="#i-sun"/></svg>Local work hours</div>
+          <div class="field-row">
+            <label>Window (their time)</label>
+            <div class="range-in">
+              <input type="time" data-setting="workStart"><span>–</span>
+              <input type="time" data-setting="workEnd">
+            </div>
+          </div>
+          <div class="field-row">
+            <label>Skip weekends</label>
+            <label class="switch"><input type="checkbox" data-setting="skipWeekends"><span></span></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><svg class="i"><use href="#i-trash"/></svg>Data</div>
+          <div class="field-row">
+            <label>Cached members</label>
+            <button class="btn soft sm" id="clearCache">Clear</button>
+          </div>
+          <div class="field-row">
+            <label>Reset all settings</label>
+            <button class="btn danger sm" id="resetSettings">Reset</button>
+          </div>
+        </div>
+
+        <p class="fine">
+          Pulse runs inside your signed-in Slack tab and only works on <b>app.slack.com</b>. Messages are sent as you,
+          so use it responsibly and follow your workspace's policies. Delays and daily caps help you stay within Slack's limits.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <input id="modalInput" type="text" hidden>
+      <div class="modal-actions">
+        <button class="btn ghost" id="modalCancel">Cancel</button>
+        <button class="btn primary" id="modalOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
